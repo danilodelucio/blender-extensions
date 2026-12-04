@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danilo de Lucio · Blender Extensions</title>
+<meta name="description" content="Danilo de Lucio's Blender add-ons, installable and updatable right inside Blender's Get Extensions.">
+<style>
+  :root {
+    --bg: #0e0f12;
+    --panel: #16181d;
+    --panel-2: #1c1f26;
+    --line: #262a33;
+    --text: #e8e9ec;
+    --muted: #9aa0ab;
+    --accent: #f08a24;
+    --accent-2: #ffb15c;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(240, 138, 36, 0.16), transparent 60%),
+      radial-gradient(700px 400px at -10% 10%, rgba(80, 110, 255, 0.10), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    min-height: 100vh;
+  }
+  a { color: var(--accent-2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 72px 0 40px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent-2); background: rgba(240, 138, 36, 0.10);
+    border: 1px solid rgba(240, 138, 36, 0.25); border-radius: 999px; padding: 4px 12px;
+  }
+  h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.1; margin: 18px 0 14px; letter-spacing: -0.02em; }
+  h1 span {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap;
+  }
+  .lead { color: var(--muted); font-size: 18px; max-width: 640px; margin: 0; }
+
+  .url-box {
+    margin-top: 32px; display: flex; gap: 10px; align-items: stretch;
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px;
+    max-width: 680px;
+  }
+  .url-box code {
+    flex: 1; display: flex; align-items: center; padding: 0 12px; overflow-x: auto; white-space: nowrap;
+    font: 14px/1 ui-monospace, "JetBrains Mono", "Fira Code", Consolas, monospace; color: var(--text);
+  }
+  button.copy {
+    border: 0; border-radius: 10px; padding: 10px 18px; cursor: pointer; font: inherit; font-weight: 600;
+    color: #1a1006; background: linear-gradient(180deg, var(--accent-2), var(--accent));
+    transition: transform 0.08s ease, filter 0.15s ease;
+  }
+  button.copy:hover { filter: brightness(1.08); }
+  button.copy:active { transform: translateY(1px); }
+
+  section { padding: 28px 0; }
+  h2 { font-size: 22px; margin: 0 0 18px; letter-spacing: -0.01em; }
+
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; counter-reset: step; }
+  .step {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px;
+    counter-increment: step; position: relative;
+  }
+  .step::before {
+    content: counter(step); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(240, 138, 36, 0.14); color: var(--accent-2); font-weight: 700; font-size: 14px; margin-bottom: 10px;
+  }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+  .step b { color: var(--text); font-weight: 600; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+  .card {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 12px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .card:hover { border-color: rgba(240, 138, 36, 0.45); transform: translateY(-2px); }
+  .card h3 { margin: 0; font-size: 19px; }
+  .card .tagline { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 12px; padding: 3px 9px; border-radius: 999px; background: #22262e; color: #c4c8d0;
+    border: 1px solid var(--line);
+  }
+  .chip.version { color: var(--accent-2); border-color: rgba(240, 138, 36, 0.35); background: rgba(240, 138, 36, 0.08); }
+  .links { display: flex; gap: 16px; font-size: 14px; font-weight: 600; }
+  .empty { color: var(--muted); }
+
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 32px; }
+  footer .row { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="eyebrow">Blender extensions repository</span>
+      <h1>Danilo de Lucio's <span>Blender add-ons</span></h1>
+      <p class="lead">Add this repository to Blender once and my add-ons show up in <b>Get Extensions</b>, right next to the
+        official ones. Install only what you want, and Blender lets you know when an update is out.</p>
+      <div class="url-box">
+        <code id="repo-url">https://danilodelucio.github.io/blender-extensions/index.json</code>
+        <button class="copy" id="copy" type="button">Copy URL</button>
+      </div>
+    </header>
+
+    <section>
+      <h2>Add it to Blender</h2>
+      <div class="steps">
+        <div class="step"><p>Open <b>Edit → Preferences → Get Extensions</b>.</p></div>
+        <div class="step"><p>In the <b>Repositories</b> menu (top right), click <b>+ → Add Remote Repository</b>.</p></div>
+        <div class="step"><p>Paste the URL above, tick <b>Check for Updates on Startup</b> and click <b>Create</b>.</p></div>
+        <div class="step"><p>Search for an add-on and click <b>Install</b>.</p></div>
+      </div>
+      <p class="note">Blender 4.2 or newer. Adding the repository installs nothing by itself: it only makes these add-ons
+        available to search and install.</p>
+    </section>
+
+    <section>
+      <h2>Extensions</h2>
+      <div class="cards" id="cards"><p class="empty">Loading…</p></div>
+    </section>
+
+    <footer>
+      <div class="row">
+        <span>Made by <a href="https://www.danilodelucio.com">Danilo de Lucio</a> ·
+          <a href="https://www.danilodelucio.com/supporters">Support me with a coffee ☕</a></span>
+        <span><a href="https://github.com/danilodelucio/blender-extensions">This repository on GitHub</a></span>
+      </div>
+    </footer>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  var copyBtn = document.getElementById("copy");
+  copyBtn.addEventListener("click", function () {
+    var url = document.getElementById("repo-url").textContent.trim();
+    var done = function () {
+      copyBtn.textContent = "Copied!";
+      setTimeout(function () { copyBtn.textContent = "Copy URL"; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function () { window.prompt("Copy the URL:", url); });
+    } else {
+      window.prompt("Copy the URL:", url);
+    }
+  });
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function licenseName(list) {
+    var first = (list && list[0]) || "";
+    return first.replace(/^SPDX:/, "");
+  }
+
+  function card(ext) {
+    var c = el("article", "card");
+    c.appendChild(el("h3", "", ext.name || ext.id));
+    c.appendChild(el("p", "tagline", ext.tagline || ""));
+
+    var chips = el("div", "chips");
+    chips.appendChild(el("span", "chip version", "v" + ext.version));
+    if (ext.blender_version_min) chips.appendChild(el("span", "chip", "Blender " + ext.blender_version_min + "+"));
+    if (ext.license) chips.appendChild(el("span", "chip", licenseName(ext.license)));
+    (ext.tags || []).forEach(function (t) { chips.appendChild(el("span", "chip", t)); });
+    c.appendChild(chips);
+
+    var links = el("div", "links");
+    if (ext.website) {
+      var site = el("a", "", "Website →");
+      site.href = ext.website;
+      links.appendChild(site);
+    }
+    if (ext.archive_url) {
+      var zip = el("a", "", "Download zip");
+      zip.href = ext.archive_url;
+      links.appendChild(zip);
+    }
+    c.appendChild(links);
+    return c;
+  }
+
+  var cards = document.getElementById("cards");
+  fetch("index.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (index) {
+      var list = (index.data || []).slice().sort(function (a, b) {
+        return (a.name || a.id).localeCompare(b.name || b.id);
+      });
+      cards.textContent = "";
+      if (!list.length) { cards.appendChild(el("p", "empty", "No extensions yet.")); return; }
+      list.forEach(function (ext) { cards.appendChild(card(ext)); });
+    })
+    .catch(function () {
+      cards.textContent = "";
+      cards.appendChild(el("p", "empty", "Couldn't load the extensions list. Try reloading the page."));
+    });
+})();
+</script>
+</body>
+</html>

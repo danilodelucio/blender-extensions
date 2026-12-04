@@ -25,4 +25,4 @@ Adding the repository installs nothing by itself: it only makes these add-ons av
 Each add-on is also available as a zip on its own GitHub page.
 
 # 🛠️ Maintenance
-`extensions.txt` lists each extension's GitHub release; `bash update-index.sh` rebuilds `index.json` from those release zips with Blender's own `extension server-generate`. The zips stay on each add-on's GitHub Releases page, so installs from here count as downloads there.
+`extensions.txt` lists each extension's GitHub release; `bash update-index.sh` rebuilds `index.json` from those release zips with Blender's own `extension server-generate`. The zips stay on each add-on's GitHub Releases page, so installs from here count as downloads there. `index.html` is the GitHub Pages site: it reads `index.json`, so it never needs editing when an extension is added or updated.
