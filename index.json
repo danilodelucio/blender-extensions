@@ -1,0 +1,32 @@
+{
+  "version": "v1",
+  "blocklist": [],
+  "assetlib_auth_method": "PER_LIBRARY",
+  "data": [
+    {
+      "schema_version": "1.0.0",
+      "id": "active_camera_settings",
+      "name": "Active Camera Settings",
+      "tagline": "Resolution, frame rate, range and output stored per camera",
+      "version": "0.1.0",
+      "type": "add-on",
+      "maintainer": "Danilo de Lucio",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "4.2.0",
+      "website": "https://github.com/danilodelucio/Blender_Active_Camera_Settings",
+      "copyright": [
+        "2026 Danilo de Lucio"
+      ],
+      "tags": [
+        "Camera",
+        "Render",
+        "Scene"
+      ],
+      "archive_url": "https://github.com/danilodelucio/Blender_Active_Camera_Settings/releases/download/v0.1.0/Blender_Active_Camera_Settings-0.1.0.zip",
+      "archive_size": 21038,
+      "archive_hash": "sha256:f704bbdcb837dab2408abd41e9b56e19ed43c6bf3dae9f8ce33271755a1a88cc"
+    }
+  ]
+}
